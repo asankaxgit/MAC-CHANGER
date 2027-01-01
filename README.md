@@ -1,58 +1,130 @@
-<h1>MAC-CHANGER</h1>
-A simple Python script to change the MAC address of a network interface on Linux systems.
-<h3>Description</h3>
-The mac_changer.py script allows users to modify the MAC address of a specified network interface. <br>It provides a command-line interface to input the network interface and the desired new MAC address. The script uses the ifconfig command to perform the MAC address change and displays the updated network configuration.
-<h3>Features</h3>
+<div align="center">
 
-Change the MAC address of a specified network interface.<br>
-User-friendly ASCII art banner and usage instructions.<br>
-Command-line argument parsing with error handling.<br>
-Displays the updated network configuration after changing the MAC address.
+# 🕵️ MAC-CHANGER
 
-<h3>Requirements</h3>
+### Spoof your network identity in one command.
 
-Python 3.x
-Linux operating system<br>
-Root privileges (use sudo to run the script)<br>
-ifconfig command-line tool (usually available on Linux systems)<br>
+A lightweight, no-nonsense Python tool to change the **MAC address** of any
+network interface on Linux — for privacy, security testing, and lab work.
 
-<h3>Installation</h3>
+<br>
 
-Clone the repository:git clone https://github.com/your-username/MAC-CHANGER.git<br>
-Navigate to the project directory:cd MAC-CHANGER
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![Shell](https://img.shields.io/badge/Root-Required-red?style=for-the-badge&logo=gnubash&logoColor=white)
+![Maintained](https://img.shields.io/badge/Maintained-Yes-success?style=for-the-badge)
 
+![Stars](https://img.shields.io/github/stars/asankaxgit/MAC-CHANGER?style=flat-square&color=yellow)
+![Forks](https://img.shields.io/github/forks/asankaxgit/MAC-CHANGER?style=flat-square&color=blue)
+![Issues](https://img.shields.io/github/issues/asankaxgit/MAC-CHANGER?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/asankaxgit/MAC-CHANGER?style=flat-square)
 
+</div>
 
-<h3>Usage</h3>
-Run the script with root privileges, specifying the network interface and the new MAC address.<br>
+---
+
+```text
+ __  __          _____    _____ _                                
+|  \/  |   /\   / ____|  / ____| |                               
+| \  / |  /  \ | |      | |    | |__   __ _ _ __   __ _  ___ _ __ 
+| |\/| | / /\ \| |      | |    | '_ \ / _` | '_ \ / _` |/ _ \ '__|
+| |  | |/ ____ \ |____  | |____| | | | (_| | | | | (_| |  __/ |   
+|_|  |_/_/    \_\_____|  \_____|_| |_|\__,_|_| |_|\__, |\___|_|   
+                                                  __/ |          
+            e8:d0:fc:e8:3a:30   <==>   random    |___/           
+```
+
+## 📖 Overview
+
+Every network card ships with a hardware **MAC address** that identifies it on
+a local network. `MAC-CHANGER` lets you temporarily replace that address with
+one of your choosing — useful for protecting your privacy on public networks,
+bypassing MAC-based filters on networks you own, and for penetration-testing
+labs.
+
+It wraps the classic `ifconfig` workflow in a clean command-line interface,
+complete with an animated banner, argument validation, and a live readout of
+your new network configuration.
+
+## ✨ Features
+
+| | Feature |
+|:--:|:--|
+| ⚡ | **One-command spoofing** — change any interface's MAC in seconds |
+| 🎨 | **Animated ASCII banner** with typed-out usage hints |
+| 🛡️ | **Input validation** — friendly errors for missing/invalid arguments |
+| 🔍 | **Instant verification** — prints the updated `ifconfig` output |
+| 🪶 | **Zero dependencies** — pure Python standard library |
+
+## 🧰 Requirements
+
+- 🐍 **Python 3.x**
+- 🐧 **Linux** operating system
+- 🔑 **Root privileges** (run with `sudo`)
+- 🛠️ **`ifconfig`** (`net-tools`) — available on most distros, or install via your package manager
+
+## 🚀 Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/asankaxgit/MAC-CHANGER.git
+
+# Enter the project directory
+cd MAC-CHANGER
+```
+
+## ⚙️ Usage
+
+```bash
 sudo python mac_changer.py -i <interface> -m <new_mac_address>
+```
 
-<h3>Example</h3>
-To change the MAC address of the wlan0 interface to e8:d0:fc:e8:3a:30:<br>
+**Example** — set `wlan0` to a custom address:
+
+```bash
 sudo python mac_changer.py -i wlan0 -m e8:d0:fc:e8:3a:30
+```
 
-<h3>Options</h3>
+### Options
 
--i, --interface: Specify the network interface (e.g., wlan0, eth0).<br>
--m, --mac: Specify the new MAC address (e.g., e8:d0:fc:e8:3a:30).<br>
-Use --help for usage information:python mac_changer.py --help
+| Flag | Long form | Description |
+|:--|:--|:--|
+| `-i` | `--interface` | Network interface to modify (e.g. `wlan0`, `eth0`) |
+| `-m` | `--mac` | New MAC address in `XX:XX:XX:XX:XX:XX` format |
+| | `--help` | Show usage information |
 
+## 🔄 How It Works
 
+```text
+1. Bring the interface down        ifconfig <iface> down
+2. Assign the new hardware address  ifconfig <iface> hw ether <mac>
+3. Bring the interface back up      ifconfig <iface> up
+4. Print the refreshed config       ifconfig
+```
 
-<h3>Output</h3>
-The script will:
+## 📝 Notes
 
-Display an ASCII art banner and usage instructions.<br>
-Change the MAC address of the specified interface.<br>
-Show the updated network configuration using ifconfig.
+- Some modern distributions use `ip` instead of `ifconfig`. If `ifconfig` is
+  missing, install `net-tools` or adapt the script to use the `ip` command.
+- Always double-check your MAC format (`XX:XX:XX:XX:XX:XX`) to avoid errors.
+- MAC changes are **temporary** and reset on reboot.
 
-<h3>Notes</h3>
+## ⚠️ Disclaimer
 
-Ensure you have root privileges to run the script, as changing the MAC address requires administrative access.<br>
-The script uses the ifconfig command, which may not be available on all systems (e.g., some modern Linux distributions use ip instead). <br>In such cases, you may need to modify the script to use the ip command or install ifconfig.<br>
-Always verify the MAC address format (e.g., XX:XX:XX:XX:XX:XX) to avoid errors.
+> This tool is intended for **privacy protection, education, and authorized
+> security testing only**. Changing your MAC address may disrupt connectivity
+> or violate network policies. Use it responsibly and **only on devices and
+> networks you own or have explicit permission to modify**. The author assumes
+> no liability for misuse.
 
-<h3>License</h3>
-© 2025 asankaxgit. All Rights Reserved. See LICENSE for details.
-<h3>Disclaimer</h3>
-Changing your MAC address may disrupt network connectivity or violate network policies. Use this tool responsibly and only on devices and networks you have permission to modify.
+## 📄 License
+
+© 2025 **asankaxgit**. All Rights Reserved. See [`LICENSE`](LICENSE) for details.
+
+<div align="center">
+
+---
+
+Made with 🐍 and a love for privacy · ⭐ Star the repo if it helped you!
+
+</div>
